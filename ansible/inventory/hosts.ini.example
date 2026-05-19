@@ -1,0 +1,5 @@
+[qa-selenium]
+10.0.0.20 ansible_user=root
+
+[qa-selenium:vars]
+selenium_tag=4.21.0   # pin for test reproducibility

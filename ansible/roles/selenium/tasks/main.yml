@@ -1,0 +1,8 @@
+---
+- name: Install Docker
+  ansible.builtin.import_tasks: docker.yml
+  tags: [docker]
+
+- name: Deploy Selenium
+  ansible.builtin.import_tasks: selenium.yml
+  tags: [selenium]

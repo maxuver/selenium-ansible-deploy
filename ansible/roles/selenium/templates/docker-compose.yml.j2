@@ -1,0 +1,16 @@
+---
+version: "3.8"
+
+services:
+  selenium-chrome:
+    image: "{{ selenium_image }}:{{ selenium_image_tag }}"
+    container_name: selenium-chrome
+    restart: unless-stopped
+    shm_size: "{{ selenium_shm_size }}"
+    ports:
+      - "{{ selenium_port_webdriver }}:4444"
+      - "{{ selenium_port_novnc }}:7900"
+    environment:
+      SE_NODE_MAX_SESSIONS: "{{ selenium_se_node_max_sessions }}"
+      SE_NODE_OVERRIDE_MAX_SESSIONS: "true"
+      SE_OPTS: "--log-level INFO"

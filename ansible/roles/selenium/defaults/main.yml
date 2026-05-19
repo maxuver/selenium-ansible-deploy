@@ -1,0 +1,9 @@
+---
+selenium_image: "selenium/standalone-chrome"
+selenium_image_tag: "latest"
+selenium_compose_dir: "/opt/selenium"
+selenium_systemd_unit: "/etc/systemd/system/selenium.service"
+selenium_se_node_max_sessions: 1
+selenium_shm_size: "2g"
+selenium_port_webdriver: 4444
+selenium_port_novnc: 7900
