@@ -12,15 +12,15 @@ start/stop story.
 
 ```mermaid
 flowchart LR
-    AWX[AWX / Ansible CLI] --> PB[playbook.yml]
-    PB --> DOCKER[tasks/docker.yml]
-    PB --> SEL[tasks/selenium.yml]
-    SEL --> COMPOSE[/opt/selenium/docker-compose.yml]
-    SEL --> UNIT[/etc/systemd/system/selenium.service]
+    AWX["AWX / Ansible CLI"] --> PB["playbook.yml"]
+    PB --> DOCKER["tasks/docker.yml"]
+    PB --> SEL["tasks/selenium.yml"]
+    SEL --> COMPOSE["/opt/selenium/docker-compose.yml"]
+    SEL --> UNIT["/etc/systemd/system/selenium.service"]
     UNIT -->|systemctl start| COMPOSE
-    COMPOSE --> CONT[selenium-chrome container]
-    CONT --> HUB[WebDriver :4444]
-    CONT --> NOVNC[noVNC :7900]
+    COMPOSE --> CONT["selenium-chrome container"]
+    CONT --> HUB["WebDriver :4444"]
+    CONT --> NOVNC["noVNC :7900"]
 ```
 
 ## Why `shm_size: 2g`
